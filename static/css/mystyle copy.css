@@ -1,0 +1,551 @@
+* { 
+    padding: 0;
+    margin: 0;
+}
+
+.top-nav {
+    margin: 2px;
+    padding: 2px;
+}
+
+.title { 
+    border-radius: 0% 0% 0% 0%;
+    border-color: rgb(213, 193, 193);
+    color: rgb(255, 255, 255);
+    background-color: dimgray;
+}
+
+h4 { 
+    text-align: center;
+}
+
+ul { 
+    display: flex;
+    justify-content: center;
+    justify-content: space-between;
+    align-items: center;
+    list-style-type: none;
+    margin: 1px;
+    padding: 1px;
+    overflow: hidden;
+}
+
+.nav {
+    border-radius: 0% 0% 30% 30%;
+    border-color: black;  
+    background-color: rgb(237, 233, 221);
+    padding: 0vmax;
+    width: max-content;
+    margin: auto; 
+}
+
+li {
+    float: left;
+    text-align: center;
+    text-decoration: wavy;
+    padding: 1em;
+    margin: inline 1em;
+    vertical-align: middle;
+}
+
+#ul-content li:hover {
+    background-color: #0cde75;
+    border-radius: 25%;
+}
+
+legend, fieldset {
+    font-weight: bold;
+    color: midnightblue;
+    border-radius: 5%;
+    padding: 1em;
+}
+
+button {
+    margin-left: -20px;
+}
+
+/* Filas impares gris, pares blanco */
+.section-table tbody tr:nth-child(odd) {
+    background-color: #f8f9fa;
+}
+
+.section-table tbody tr:nth-child(even) {
+    background-color: #ffffff;
+}
+
+.section-table, #imgheader, #excel_data {
+    margin-left: auto;
+    margin-right: auto;
+    border-color: rgb(63, 63, 65);  
+    width: 27cm;
+    height: auto;
+    border-collapse: collapse;
+}
+
+.excel-data-container {
+    width: 100%;
+}
+
+/* BALANCE MEJORADO */
+td, th {
+    border: solid black 1px; 
+    text-align: center;
+    font-size: 0.85em;
+    height: 2.3em; /* Aumentado para más espacio */
+    padding: 7px 4px !important; /* Más padding para mejor espaciado */
+    line-height: 1.4; /* Más separación entre líneas */
+}
+
+thead {
+    background-color: rgb(142, 169, 207);
+    border-top: none;
+    align-items: center;
+    align-content: center;
+    text-align: center;
+    font-size: 0.75em;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    padding: 9px 5px !important; /* Más padding */
+    font-weight: bold;
+}
+
+tfoot tr td { 
+    border: solid black 1px; 
+    text-align: left;
+    font-size: 1em; 
+    height: 2.3em; 
+    font-weight: bold;
+    padding: 9px 12px !important; 
+    vertical-align: middle;
+}
+
+.remito, .hora {
+    font-weight: bold;
+    font-size: 0.95em;
+}
+
+.table-header-data ul {
+    display: flex;
+    justify-content: space-between;
+    padding: 5px 5px;
+    background-color: #f0f0f0;
+    border-radius: 5px;
+    margin: 5px 0;
+}
+
+/* TABLA ANEXA CON MÁS ESPACIO */
+.footer-table-container {
+    margin: 5px 0; /* Más margen */
+}
+
+.footer-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.85em;
+    border: 1px solid black;
+}
+
+.footer-table thead {
+    background-color: #8ea9cf;
+    padding: 9px 5px !important; /* Más padding */
+}
+
+.footer-table th {
+    padding: 9px 5px !important; /* Más padding */
+    text-align: center;
+    font-weight: bold;
+    border: 1px solid black;
+    height: 2.4em; /* Más altura */
+    font-size: 0.75em;
+}
+
+.footer-table td {
+    padding: 8px 4px !important; /* Más padding */
+    text-align: center;
+    border: 1px solid black;
+    height: 2.2em; /* Más altura para filas más separadas */
+    font-size: 0.8em;
+    line-height: 1.4; /* Más separación entre líneas */
+}
+
+.footer-table tbody tr:nth-child(odd) {
+    background-color: #f8f9fa;
+}
+
+.footer-table tbody tr:nth-child(even) {
+    background-color: #ffffff;
+}
+
+.signatures {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 25px; /* Más espacio entre firmas */
+    margin-top: 30px; /* Más margen superior */
+    padding-top: 25px; /* Más padding */
+    border-top: 2px solid #ccc;
+}
+
+.signature-line {
+    font-weight: bold;
+    padding: 10px 0; /* Más padding */
+    font-size: 0.95em;
+}
+
+/* ESTILOS PARA BOTONES DE ETIQUETAS */
+.btn-label {
+    background-color: #4CAF50;
+    color: white;
+    border: none;
+    padding: 8px 12px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 0.8em;
+    margin: 2px;
+}
+
+.btn-label:hover {
+    background-color: #45a049;
+}
+
+/* Estilo para la columna de botones de etiqueta */
+.section-table td:last-child {
+    text-align: center;
+    vertical-align: middle;
+}
+
+/* Ajustar tabla principal para nueva columna */
+.section-table th:last-child {
+    background-color: #4CAF50;
+    color: white;
+}
+
+/* ESTILOS PARA TOGGLE MODO LOTE */
+.toggle-container {
+    text-align: center;
+    padding: 10px;
+}
+
+.toggle-label {
+    font-weight: bold;
+    margin-top: 5px;
+    font-size: 0.9em;
+    color: #1565c0; /* Azul oscuro para manual por defecto */
+}
+
+/* SWITCH TOGGLE */
+.switch {
+    position: relative;
+    display: inline-block;
+    width: 120px;
+    height: 34px;
+}
+
+.switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: #1565c0; /* Manual (azul) por defecto */
+    transition: .4s;
+    border-radius: 34px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 10px;
+    font-weight: bold;
+    font-size: 0.8em;
+    color: white;
+}
+
+.slider:before {
+    position: absolute;
+    content: "";
+    height: 26px;
+    width: 26px;
+    left: 4px;
+    bottom: 4px;
+    background-color: white;
+    transition: .4s;
+    border-radius: 50%;
+}
+
+input:checked + .slider {
+    background-color: #2e7d32; /* Automático (verde) */
+}
+
+input:checked + .slider:before {
+    transform: translateX(86px);
+}
+
+.auto-text, .manual-text {
+    z-index: 1;
+    transition: opacity 0.3s;
+}
+
+.auto-text {
+    opacity: 0.5;
+}
+
+.manual-text {
+    opacity: 1;
+}
+
+input:checked + .slider .auto-text {
+    opacity: 1;
+}
+
+input:checked + .slider .manual-text {
+    opacity: 0.5;
+}
+
+/* ESTILOS PARA INPUTS DE LOTE MANUAL */
+.lote-input {
+    font-size: 0.85em !important;
+    font-family: inherit;
+    background-color: #fffacd !important;
+    text-transform: uppercase;
+    width: 100%;
+    border: 1px solid #ccc;
+    padding: 2px;
+    text-align: center;
+    box-sizing: border-box;
+}
+
+.lote-input:focus {
+    outline: 2px solid #4CAF50;
+    background-color: #fff9c4 !important;
+}
+
+/* DROPDOWN DE SUGERENCIAS */
+.lote-suggestions {
+    position: absolute;
+    background: white;
+    border: 1px solid #ccc;
+    max-height: 150px;
+    overflow-y: auto;
+    z-index: 1000;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.lote-suggestion {
+    padding: 5px 10px;
+    cursor: pointer;
+    border-bottom: 1px solid #eee;
+}
+
+.lote-suggestion:hover {
+    background-color: #f0f0f0;
+}
+
+/* CONTENEDOR RELATIVO PARA INPUTS CON SUGERENCIAS */
+.lote-input-container {
+    position: relative;
+}
+
+/* ESTILOS PARA IMPRESIÓN CORREGIDOS */
+@media print {
+    @page {
+        margin: 0.7cm; /* Márgenes suficientes */
+        size: portrait;
+    }
+    
+    .top-nav {
+        display: none !important;
+    }
+    
+    body {
+        background: white !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        font-size: 10pt !important;
+        width: 100% !important;
+        height: 100% !important;
+    }
+    
+    /* CONTENEDOR PRINCIPAL - EVITAR SALTO DE PÁGINA */
+    .section-table {
+        width: 100% !important;
+        margin: 0 auto !important;
+        max-width: 24.5cm !important;
+        box-shadow: none !important;
+        page-break-inside: avoid !important; /* Evitar que se divida */
+    }
+    
+    /* ENCABEZADO Y TABLA PRINCIPAL JUNTOS */
+    #imgheader {
+        width: 100% !important;
+        max-width: 24.5cm !important;
+        height: auto !important;
+        margin: 0 auto 8px auto !important;
+        display: block !important;
+        page-break-after: avoid !important;
+    }
+    
+    .table-header-data {
+        margin: 8px 0 !important;
+        page-break-after: avoid !important;
+    }
+    
+    .table-header-data ul {
+        background: none !important;
+        padding: 6px 12px !important;
+        page-break-after: avoid !important;
+    }
+    
+    /* TABLA PRINCIPAL - EVITAR DIVISIÓN */
+    .excel-data-container {
+        page-break-inside: avoid !important;
+        page-break-after: avoid !important;
+    }
+    
+    /* FUENTES LEGIBLES CON MÁS ESPACIO */
+    td, th {
+        padding: 6px 3px !important; /* Buen balance */
+        font-size: 8.5pt !important; /* Legible */
+        height: auto !important;
+        line-height: 1.3 !important; /* Espaciado mejorado */
+    }
+    
+    thead {
+        font-size: 8pt !important;
+        background: #f1f5f9 !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+        page-break-after: avoid !important;
+    }
+    
+    /* TABLA ANEXA CON MÁS ESPACIO EN IMPRESIÓN */
+    .footer-table th,
+    .footer-table td {
+        padding: 5px 3px !important;
+        font-size: 8pt !important;
+        line-height: 1.3 !important; /* Espaciado entre líneas */
+        height: auto !important;
+    }
+    
+    .remito, .hora {
+        font-size: 9.5pt !important;
+    }
+    
+    .signature-line {
+        font-size: 9.5pt !important;
+        padding: 8px 0 !important;
+    }
+    
+    /* FOOTER SOLO AL FINAL - PERO EN LA MISMA SECCIÓN */
+    .section-table-header-footer {
+        page-break-before: avoid !important;
+        margin-top: 15px !important;
+    }
+    
+    /* EVITAR QUE LAS TABLAS SE DIVIDAN ENTRE PÁGINAS */
+    table {
+        page-break-inside: auto !important;
+        width: 100% !important;
+    }
+    
+    tr {
+        page-break-inside: avoid !important;
+        page-break-after: auto !important;
+    }
+    
+    td {
+        page-break-inside: avoid !important;
+        page-break-after: auto !important;
+    }
+    
+    /* MANTENER COLORES DE FONDO */
+    .section-table tbody tr:nth-child(odd),
+    .footer-table tbody tr:nth-child(odd) {
+        background-color: #f8f9fa !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+    
+    .section-table tbody tr:nth-child(even),
+    .footer-table tbody tr:nth-child(even) {
+        background-color: #ffffff !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+    
+    /* FORZAR QUE TODO EL CONTENEDOR SE MANTENGA JUNTO */
+    .main-content-container {
+        page-break-inside: avoid !important;
+    }
+    
+    /* ESPECÍFICO PARA EVITAR SEPARACIÓN ENTRE HEADER Y TABLA */
+    .document-section {
+        page-break-inside: avoid !important;
+    }
+
+    /* OCULTAR BOTONES DE ETIQUETAS EN IMPRESIÓN */
+    .btn-label {
+        display: none !important;
+    }
+
+    /* OCULTAR TOGGLE Y INPUTS EN IMPRESIÓN */
+    .toggle-container {
+        display: none !important;
+    }
+    
+    .lote-input {
+        border: none !important;
+        background: transparent !important;
+        text-transform: uppercase !important;
+    }
+    
+    .lote-suggestions {
+        display: none !important;
+    }
+}
+
+/* Responsive */
+@media (max-width: 1200px) {
+    .section-table, #imgheader, #excel_data {
+        width: 100%;
+        max-width: 100%;
+    }
+    
+    td, th {
+        padding: 5px 3px !important;
+        font-size: 0.82em !important;
+    }
+    
+    .footer-table th,
+    .footer-table td {
+        padding: 6px 3px !important;
+    }
+}
+
+/* Mejorar visualización en pantalla */
+@media screen {
+    .section-table {
+        box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        margin: 20px auto;
+        padding: 15px;
+        background: white;
+    }
+    
+    #imgheader {
+        box-shadow: 0 1px 4px rgba(0,0,0,0.1);
+        border-radius: 4px;
+    }
+}
+
+/* NUEVO BOTÓN EN EL NAV */
+.printer img {
+    cursor: pointer;
+    transition: transform 0.2s;
+}
+
+.printer img:hover {
+    transform: scale(1.1);
+}

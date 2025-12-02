@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IMPORTADOR</title>
+    <link rel="stylesheet" href="./static/css/mystyle.css" />
+    <script type="text/javascript" src="https://unpkg.com/xlsx@0.15.1/dist/xlsx.full.min.js"></script>
+</head>
+
+<body>
+    <div class="top-nav">
+        <div class="nav"> 
+            <div class="title">
+                <h4>IMPORTADOR</h4>
+            </div>               
+
+            <ul id="ul-content">
+                <li>
+                    <fieldset>
+                        <legend>Paso 1: Seleccione el archivo excel</legend>
+                        <input type="file" name="excelfile" id="excel_file" multiple accept=".xlsx, .xlsm, .xls" required>
+                    </fieldset>       
+                </li>
+
+                <li>
+                    <div class="printer">
+                        <legend>Paso 2: Imprima tabla</legend>
+                        <img src="./static/img/printer.png" alt="Imprimir Tabla" onClick='exportarYImprimir()' height="50em">                   
+                    </div>
+                </li>
+
+                <!-- NUEVO BOTÓN PARA ETIQUETAS -->
+                <li>
+                    <div class="printer">
+                        <legend>Paso 3: Imprimir todas las etiquetas</legend>
+                        <img src="./static/img/tag_printer.PNG" alt="Imprimir Etiquetas" onClick='printAllLabels()' height="50em" style="cursor:pointer;">                   
+                    </div>
+                </li>
+
+                <!-- TOGGLE MODO LOTE -->
+                <li>
+                    <div class="toggle-container">
+                        <legend>Paso 4: Modo Lote</legend>
+                        <label class="switch">
+                            <input type="checkbox" id="loteToggle">
+                            <span class="slider round">
+                                <span class="auto-text">AUTO</span>
+                                <span class="manual-text">MANUAL</span>
+                            </span>
+                        </label>
+                        <div class="toggle-label" id="toggleStatus">Manual</div>
+                    </div>
+                </li>
+
+                <!-- BOTÓN PARA MOSTRAR/OCULTAR COLUMNA BLOQUEO -->
+                <li>
+                    <div class="printer">
+                        <legend>Mostrar/Ocultar Columnas</legend>
+                        <button id="toggleBloqueo" onclick="toggleColumna('bloqueo')" class="btn-toggle">🔒 Mostrar Bloqueo</button>                  
+                    </div>
+                </li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- CONTENEDOR UNIFICADO PARA IMPRESIÓN -->
+    <div class="section-table main-content-container" id='section-table'>
+        <div class="document-section">
+            <div class="section-table-header-footer">
+                <img id="imgheader" src="./static/img/header.jpg" alt="Encabezado" width="1200">    
+            </div> 
+            
+            <div class="table-header-data"> 
+                <ul> 
+                    <li class="remito" id="remito"></li> 
+                    <li class="hora" id="hora"></li>
+                </ul>
+            </div>       
+            
+            <div id="excel_data" class="excel-data-container"></div>
+                    
+            <!-- TABLA ANEXA Y FIRMAS - TODO EN EL MISMO CONTENEDOR -->
+            <div class="section-table-header-footer">
+                <div class="footer-table-container">
+                    <table class="footer-table">
+                        <thead>
+                            <tr>
+                                <th>CÓDIGO</th>
+                                <th>DESCRIPCIÓN</th>
+                                <th>CANTIDAD DE PALETAS</th>
+                                <th>FECHA DE VENCIMIENTO</th>
+                                <th>UBICACIÓN ANTERIOR</th>
+                                <th>UBICACIÓN ACTUAL</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+                            <tr><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+                            <tr><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+                            <tr><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+                            <tr><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+                            <tr><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+                            <tr><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                
+                <div class="signatures">
+                    <div class="signature-line">
+                        <strong>Operario (Apellido y Firma):</strong> ________________________________
+                    </div>
+                    <div class="signature-line">
+                        <strong>Coordinador (Apellido y Firma):</strong> ____________________________
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- CONTENEDOR OCULTO PARA ETIQUETAS ZEBRA -->
+    <div id="zebra-labels-container" style="display: none;"></div>
+
+    <script src="./static/js/main.js"></script>
+</body>
+</html>

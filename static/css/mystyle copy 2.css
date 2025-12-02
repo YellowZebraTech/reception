@@ -1,0 +1,1030 @@
+* { 
+    padding: 0;
+    margin: 0;
+}
+
+.top-nav {
+    margin: 2px;
+    padding: 2px;
+}
+
+.title { 
+    border-radius: 0% 0% 0% 0%;
+    border-color: rgb(213, 193, 193);
+    color: rgb(255, 255, 255);
+    background-color: dimgray;
+}
+
+h4 { 
+    text-align: center;
+}
+
+ul { 
+    display: flex;
+    justify-content: center;
+    justify-content: space-between;
+    align-items: center;
+    list-style-type: none;
+    margin: 1px;
+    padding: 1px;
+    overflow: hidden;
+}
+
+.nav {
+    border-radius: 0% 0% 30% 30%;
+    border-color: black;  
+    background-color: rgb(237, 233, 221);
+    padding: 0vmax;
+    width: max-content;
+    margin: auto; 
+}
+
+li {
+    float: left;
+    text-align: center;
+    text-decoration: wavy;
+    padding: 1em;
+    margin: inline 1em;
+    vertical-align: middle;
+}
+
+#ul-content li:hover {
+    background-color: #0cde75;
+    border-radius: 25%;
+}
+
+legend, fieldset {
+    font-weight: bold;
+    color: midnightblue;
+    border-radius: 5%;
+    padding: 1em;
+}
+
+button {
+    margin-left: -20px;
+}
+
+/* Filas impares gris, pares blanco */
+.section-table tbody tr:nth-child(odd) {
+    background-color: #f8f9fa;
+}
+
+.section-table tbody tr:nth-child(even) {
+    background-color: #ffffff;
+}
+
+.section-table, #imgheader, #excel_data {
+    margin-left: auto;
+    margin-right: auto;
+    border-color: rgb(63, 63, 65);  
+    width: 27cm;
+    height: auto;
+    border-collapse: collapse;
+}
+
+.excel-data-container {
+    width: 100%;
+}
+
+/* BALANCE MEJORADO - FUENTES MÁS GRANDES PARA COLUMNAS ESPECÍFICAS */
+td, th {
+    border: solid black 1px; 
+    text-align: center;
+    font-size: 0.75em;
+    height: 2.3em;
+    padding: 5px 3px !important;
+    line-height: 1.3;
+}
+
+/* FUENTES MÁS GRANDES PARA CÓDIGO, DESCRIPCIÓN Y LOTE */
+.section-table td:nth-child(1) { /* CODIGO */
+    font-size: 0.85em !important;
+    font-weight: bold;
+}
+
+.section-table td:nth-child(2) { /* DESCRIPCION */
+    font-size: 0.82em !important;
+}
+
+.section-table td:nth-child(5) { /* LOTE */
+    font-size: 0.85em !important;
+}
+
+/* FECHA VENCIMIENTO Y FECHA ESTIBA CON ANCHO REDUCIDO E IGUAL */
+.section-table td:nth-child(4) { /* FECHA VENCIMIENTO */
+    min-width: 75px !important;
+    max-width: 75px !important;
+}
+
+.section-table td:nth-child(11) { /* FECHA ESTIBA */
+    min-width: 75px !important;
+    max-width: 75px !important;
+}
+
+/* COLUMNA CALIDAD CON BORDE CORREGIDO */
+.section-table td:nth-child(13) {
+    min-width: 40px !important;
+    max-width: 65px !important;
+    padding: 2px 1px !important;
+    border: 1px solid black !important; /* Borde consistente */
+}
+
+thead {
+    background-color: rgb(142, 169, 207);
+    border-top: none;
+    align-items: center;
+    align-content: center;
+    text-align: center;
+    font-size: 0.7em;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    padding: 7px 3px !important;
+    font-weight: bold;
+}
+
+tfoot tr td { 
+    border: solid black 1px; 
+    text-align: left;
+    font-size: 1em; 
+    height: 2.3em; 
+    font-weight: bold;
+    padding: 9px 12px !important; 
+    vertical-align: middle;
+}
+
+.remito, .hora {
+    font-weight: bold;
+    font-size: 0.95em;
+}
+
+.table-header-data ul {
+    display: flex;
+    justify-content: space-between;
+    padding: 5px 5px;
+    background-color: #f0f0f0;
+    border-radius: 5px;
+    margin: 5px 0;
+}
+
+/* TABLA ANEXA CON MÁS ESPACIO */
+.footer-table-container {
+    margin: 5px 0;
+}
+
+.footer-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.85em;
+    border: 1px solid black;
+}
+
+.footer-table thead {
+    background-color: #8ea9cf;
+    padding: 9px 5px !important;
+}
+
+.footer-table th {
+    padding: 9px 5px !important;
+    text-align: center;
+    font-weight: bold;
+    border: 1px solid black;
+    height: 2.4em;
+    font-size: 0.75em;
+}
+
+.footer-table td {
+    padding: 8px 4px !important;
+    text-align: center;
+    border: 1px solid black;
+    height: 2.2em;
+    font-size: 0.8em;
+    line-height: 1.4;
+}
+
+.footer-table tbody tr:nth-child(odd) {
+    background-color: #f8f9fa;
+}
+
+.footer-table tbody tr:nth-child(even) {
+    background-color: #ffffff;
+}
+
+.signatures {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 25px;
+    margin-top: 30px;
+    padding-top: 25px;
+    border-top: 2px solid #ccc;
+}
+
+.signature-line {
+    font-weight: bold;
+    padding: 10px 0;
+    font-size: 0.95em;
+}
+
+/* ESTILOS PARA BOTONES DE ETIQUETAS - ANCHO REDUCIDO */
+.btn-label {
+    background-color: #4CAF50;
+    color: white;
+    border: none;
+    padding: 6px 8px !important; /* Padding reducido */
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 0.75em !important; /* Fuente más pequeña */
+    margin: 2px;
+    min-width: auto !important; /* Ancho automático */
+    width: auto !important; /* Ancho según contenido */
+    white-space: nowrap; /* Evitar salto de línea */
+}
+
+.btn-label:hover {
+    background-color: #45a049;
+}
+
+/* BOTÓN DE CALIDAD MÁS PEQUEÑO Y CENTRADO */
+.btn-calidad {
+    background-color: #4CAF50;
+    color: white;
+    border: none;
+    padding: 3px 6px !important; /* Padding reducido */
+    border-radius: 3px;
+    cursor: pointer;
+    font-size: 0.65em !important; /* Fuente más pequeña */
+    margin: 1px auto !important; /* Centrado y margen reducido */
+    font-weight: bold;
+    min-width: 45px !important; /* Ancho reducido */
+    max-width: 50px !important;
+    height: 20px !important; /* Altura reducida */
+    outline: none;
+    display: block;
+    text-align: center; /* Texto centrado */
+    line-height: 1.2; /* Mejor alineación vertical */
+}
+
+.btn-calidad.no-ok {
+    background-color: #f44336;
+}
+
+.btn-calidad:hover {
+    opacity: 0.9;
+}
+
+/* TOOLTIP PARA CONTROL DE CALIDAD - MÁS GRANDE Y CON FONDO ROJO */
+.calidad-tooltip {
+    position: absolute;
+    background: #d32f2f !important;
+    color: white !important;
+    padding: 12px 16px !important;
+    border-radius: 8px !important;
+    font-size: 1.1em !important;
+    z-index: 1000;
+    max-width: 220px !important;
+    text-align: center;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.3) !important;
+    white-space: normal !important;
+    pointer-events: none;
+    font-weight: bold !important;
+    line-height: 1.4 !important;
+    border: 2px solid #b71c1c !important;
+}
+
+.calidad-tooltip::after {
+    content: '';
+    position: absolute;
+    left: -5px;
+    top: 50%;
+    transform: translateY(-50%);
+    border-width: 8px 8px 8px 0 !important;
+    border-style: solid;
+    border-color: transparent #d32f2f transparent transparent !important;
+}
+
+.etiqueta-segregacion {
+    background-color: #ffeb3b !important;
+    color: #d32f2f !important;
+    font-weight: bold;
+    font-size: 1em !important;
+    padding: 4px 8px !important;
+    border-radius: 4px !important;
+    margin-top: 4px !important;
+    text-transform: uppercase;
+    border: 1px solid #ffc107;
+    display: inline-block;
+}
+
+/* DROPDOWN PARA OBSERVACIONES - FUENTE MÁS GRANDE */
+.calidad-observaciones-dropdown {
+    width: 95%;
+    padding: 4px 2px !important; /* Padding ajustado */
+    font-size: 1em !important; /* FUENTE MÁS GRANDE */
+    border: 1px solid #ccc !important;
+    border-radius: 3px;
+    margin-top: 3px !important;
+    display: none;
+    background-color: white;
+    text-align: left;
+    outline: none;
+    cursor: pointer;
+    height: 22px !important; /* Altura consistente */
+    line-height: 1.2;
+}
+
+.calidad-observaciones-dropdown.visible {
+    display: block;
+}
+
+.calidad-observaciones-dropdown option {
+    font-size: 0.75em !important; /* FUENTE MÁS GRANDE */
+    padding: 4px 2px;
+}
+
+/* CONTENEDOR DE CALIDAD MEJORADO - BORDE CONSISTENTE */
+.calidad-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    padding: 3px 2px !important; /* Padding reducido */
+    min-height: 55px !important; /* Altura reducida */
+    justify-content: flex-start;
+    border: 1px solid black !important; /* Borde consistente */
+    box-sizing: border-box;
+}
+
+/* ESTILO PARA SECTOR ANÁLISIS */
+.sector-analisis {
+    font-weight: bold;
+    color: #d32f2f;
+    font-size: 0.65em;
+    line-height: 1.2;
+}
+
+.sector-analisis-linea {
+    display: block;
+    margin-top: 1px;
+}
+
+/* Estilo para la columna de botones de etiqueta - ANCHO REDUCIDO */
+.section-table td:nth-child(14) { /* ETIQUETA */
+    min-width: 60px !important; /* Ancho reducido */
+    max-width: 65px !important;
+    padding: 2px 1px !important;
+    text-align: center;
+    vertical-align: middle;
+}
+
+/* Ajustar tabla principal para nueva columna */
+.section-table th:nth-child(14) {
+    background-color: #4CAF50;
+    color: white;
+    min-width: 60px !important; /* Ancho reducido */
+    max-width: 65px !important;
+}
+
+/* ESTILOS PARA TOGGLE MODO LOTE */
+.toggle-container {
+    text-align: center;
+    padding: 10px;
+}
+
+.toggle-label {
+    font-weight: bold;
+    margin-top: 5px;
+    font-size: 0.9em;
+    color: #1565c0;
+}
+
+/* SWITCH TOGGLE */
+.switch {
+    position: relative;
+    display: inline-block;
+    width: 120px;
+    height: 34px;
+}
+
+.switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: #1565c0;
+    transition: .4s;
+    border-radius: 34px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 10px;
+    font-weight: bold;
+    font-size: 0.8em;
+    color: white;
+}
+
+.slider:before {
+    position: absolute;
+    content: "";
+    height: 26px;
+    width: 26px;
+    left: 4px;
+    bottom: 4px;
+    background-color: white;
+    transition: .4s;
+    border-radius: 50%;
+}
+
+input:checked + .slider {
+    background-color: #2e7d32;
+}
+
+input:checked + .slider:before {
+    transform: translateX(86px);
+}
+
+.auto-text, .manual-text {
+    z-index: 1;
+    transition: opacity 0.3s;
+}
+
+.auto-text {
+    opacity: 0.5;
+}
+
+.manual-text {
+    opacity: 1;
+}
+
+input:checked + .slider .auto-text {
+    opacity: 1;
+}
+
+input:checked + .slider .manual-text {
+    opacity: 0.5;
+}
+
+/* ESTILOS PARA INPUTS DE LOTE MANUAL MÁS ANCHO */
+.lote-input {
+    font-size: 0.85em !important;
+    font-family: inherit;
+    background-color: #fffacd !important;
+    text-transform: uppercase;
+    width: 120px;
+    border: 1px solid #ccc;
+    padding: 2px;
+    text-align: center;
+    box-sizing: border-box;
+}
+
+.lote-input:focus {
+    outline: 2px solid #4CAF50;
+    background-color: #fff9c4 !important;
+}
+
+/* Ajustar ancho de columna LOTE */
+.section-table td:nth-child(5) {
+    min-width: 130px;
+}
+
+/* DROPDOWN DE SUGERENCIAS */
+.lote-suggestions {
+    position: absolute;
+    background: white;
+    border: 1px solid #ccc;
+    max-height: 150px;
+    overflow-y: auto;
+    z-index: 1000;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.lote-suggestion {
+    padding: 5px 10px;
+    cursor: pointer;
+    border-bottom: 1px solid #eee;
+}
+
+.lote-suggestion:hover {
+    background-color: #f0f0f0;
+}
+
+/* CONTENEDOR RELATIVO PARA INPUTS CON SUGERENCIAS */
+.lote-input-container {
+    position: relative;
+}
+
+/* Estilo para filas con calidad NO OK */
+.fila-no-ok {
+    background-color: #ffebee !important;
+}
+
+/* Estilo para filas con calidad OK */
+.fila-ok {
+    background-color: inherit;
+}
+
+/* Estilo para el contenedor de calidad cuando es NO OK */
+.calidad-container.no-ok {
+    background-color: #ffebee;
+}
+
+/* ESTILOS PARA BOTÓN TOGGLE BLOQUEO */
+.btn-toggle {
+    background-color: #2196F3;
+    color: white;
+    border: none;
+    padding: 8px 12px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 0.8em;
+    margin: 2px;
+    font-weight: bold;
+}
+
+.btn-toggle:hover {
+    background-color: #1976D2;
+}
+
+/* COLUMNA BLOQUEO OCULTA POR DEFECTO */
+.columna-bloqueo {
+    display: none;
+}
+
+/* Ajustar ancho de la nueva columna cuando esté visible */
+.section-table td:nth-child(15),
+.section-table th:nth-child(15) {
+    min-width: 100px;
+}
+
+/* MEJORA: ALTURA CONSISTENTE PARA TODAS LAS FILAS */
+.section-table tbody tr {
+    height: 45px !important; /* Altura fija para todas las filas */
+}
+
+.section-table tbody td {
+    vertical-align: middle !important; /* Centrado vertical */
+    height: 45px !important; /* Altura consistente */
+}
+
+/* NUEVO ESTILO PARA OBSERVACIÓN EN DESCRIPCIÓN */
+.observacion-descripcion {
+    font-size: 0.7em !important;
+    color: #d32f2f;
+    font-weight: bold;
+    display: block;
+    margin-top: 2px;
+    line-height: 1.1;
+    font-style: italic;
+}
+
+/* ESTILOS PARA IMPRESIÓN CORREGIDOS */
+@media print {
+    @page {
+        margin: 0.7cm;
+        size: portrait;
+    }
+    
+    .top-nav {
+        display: none !important;
+    }
+    
+    body {
+        background: white !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        font-size: 10pt !important;
+        width: 100% !important;
+        height: 100% !important;
+    }
+    
+    /* CONTENEDOR PRINCIPAL - EVITAR SALTO DE PÁGINA */
+    .section-table {
+        width: 100% !important;
+        margin: 0 auto !important;
+        max-width: 24.5cm !important;
+        box-shadow: none !important;
+        page-break-inside: avoid !important;
+    }
+    
+    /* ENCABEZADO Y TABLA PRINCIPAL JUNTOS */
+    #imgheader {
+        width: 100% !important;
+        max-width: 24.5cm !important;
+        height: auto !important;
+        margin: 0 auto 8px auto !important;
+        display: block !important;
+        page-break-after: avoid !important;
+    }
+    
+    .table-header-data {
+        margin: 8px 0 !important;
+        page-break-after: avoid !important;
+    }
+    
+    .table-header-data ul {
+        background: none !important;
+        padding: 6px 12px !important;
+        page-break-after: avoid !important;
+    }
+    
+    /* TABLA PRINCIPAL - EVITAR DIVISIÓN */
+    .excel-data-container {
+        page-break-inside: avoid !important;
+        page-break-after: avoid !important;
+    }
+    
+    /* FUENTES LEGIBLES CON MÁS ESPACIO */
+    td, th {
+        padding: 6px 3px !important;
+        font-size: 8.5pt !important;
+        height: auto !important;
+        line-height: 1.3 !important;
+        border: 1px solid black !important;
+    }
+    
+    /* FUENTES MÁS GRANDES PARA IMPRESIÓN TAMBIÉN */
+    .section-table td:nth-child(1) { /* CODIGO */
+        font-size: 9.5pt !important;
+        font-weight: bold;
+    }
+    
+    .section-table td:nth-child(2) { /* DESCRIPCION */
+        font-size: 9pt !important;
+    }
+    
+    .section-table td:nth-child(5) { /* LOTE */
+        font-size: 9.5pt !important;
+    }
+    
+    /* ANCHOS REDUCIDOS PARA FECHA VENC Y FECHA ESTIBA EN IMPRESIÓN */
+    .section-table td:nth-child(4) { /* FECHA VENCIMIENTO */
+        min-width: 60px !important;
+        max-width: 60px !important;
+    }
+    
+    .section-table td:nth-child(11) { /* FECHA ESTIBA */
+        min-width: 60px !important;
+        max-width: 60px !important;
+    }
+    
+    /* COLUMNA CALIDAD REDUCIDA EN IMPRESIÓN TAMBIÉN */
+    .section-table td:nth-child(13) {
+        min-width: 60px !important;
+        max-width: 65px !important;
+        padding: 2px 1px !important;
+    }
+    
+    thead {
+        font-size: 8pt !important;
+        background: #f1f5f9 !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+        page-break-after: avoid !important;
+    }
+    
+    /* TABLA ANEXA CON MÁS ESPACIO EN IMPRESIÓN */
+    .footer-table th,
+    .footer-table td {
+        padding: 5px 3px !important;
+        font-size: 8pt !important;
+        line-height: 1.3 !important;
+        height: auto !important;
+        border: 1px solid black !important;
+    }
+    
+    .remito, .hora {
+        font-size: 9.5pt !important;
+    }
+    
+    .signature-line {
+        font-size: 9.5pt !important;
+        padding: 8px 0 !important;
+    }
+    
+    /* FOOTER SOLO AL FINAL - PERO EN LA MISMA SECCIÓN */
+    .section-table-header-footer {
+        page-break-before: avoid !important;
+        margin-top: 15px !important;
+    }
+    
+    /* EVITAR QUE LAS TABLAS SE DIVIDAN ENTRE PÁGINAS */
+    table {
+        page-break-inside: auto !important;
+        width: 100% !important;
+    }
+    
+    tr {
+        page-break-inside: avoid !important;
+        page-break-after: auto !important;
+    }
+    
+    td {
+        page-break-inside: avoid !important;
+        page-break-after: auto !important;
+    }
+    
+    /* MANTENER COLORES DE FONDO */
+    .section-table tbody tr:nth-child(odd),
+    .footer-table tbody tr:nth-child(odd) {
+        background-color: #f8f9fa !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+    
+    .section-table tbody tr:nth-child(even),
+    .footer-table tbody tr:nth-child(even) {
+        background-color: #ffffff !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+    
+    /* FORZAR QUE TODO EL CONTENEDOR SE MANTENGA JUNTO */
+    .main-content-container {
+        page-break-inside: avoid !important;
+    }
+    
+    /* ESPECÍFICO PARA EVITAR SEPARACIÓN ENTRE HEADER Y TABLA */
+    .document-section {
+        page-break-inside: avoid !important;
+    }
+
+    /* OCULTAR BOTONES DE ETIQUETAS EN IMPRESIÓN */
+    .btn-label {
+        display: none !important;
+    }
+
+    /* OCULTAR COLUMNA COMPLETA DE ETIQUETAS EN IMPRESIÓN */
+    .section-table th:nth-child(14),
+    .section-table td:nth-child(14) {
+        display: none !important;
+    }
+
+    /* OCULTAR COLUMNA FECHA BLOQUEO EN IMPRESIÓN */
+    .section-table th:nth-child(15),
+    .section-table td:nth-child(15) {
+        display: none !important;
+    }
+
+    /* MOSTRAR BOTONES DE CALIDAD EN IMPRESIÓN - MÁS PEQUEÑOS */
+    .btn-calidad {
+        display: block !important;
+        background-color: #4CAF50 !important;
+        color: white !important;
+        border: none !important;
+        padding: 1px 3px !important;
+        border-radius: 2px !important;
+        font-size: 8pt !important;
+        font-weight: bold !important;
+        min-width: 30px !important;
+        height: auto !important;
+        margin: 0 auto !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+    
+    .btn-calidad.no-ok {
+        background-color: #f44336 !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+    
+    /* MOSTRAR DROPDOWN DE OBSERVACIONES EN IMPRESIÓN - FUENTE MÁS GRANDE */
+    .calidad-observaciones-dropdown.visible {
+        display: block !important;
+        border: 1px solid #ccc !important;
+        background-color: #f5f5f5 !important;
+        padding: 1px !important;
+        font-size: 7pt !important; /* Fuente más grande en impresión */
+        margin-top: 1px !important;
+        text-align: center !important;
+    }
+
+    .calidad-observaciones-dropdown:not(.visible) {
+        display: none !important;
+    }
+
+    /* BORDES PARA CONTENEDOR DE CALIDAD EN IMPRESIÓN */
+    .calidad-container {
+        border: 1px solid black !important;
+    }
+
+    /* OCULTAR TOOLTIP EN IMPRESIÓN */
+    .calidad-tooltip {
+        display: none !important;
+    }
+    
+    .etiqueta-segregacion {
+        display: none !important;
+    }
+
+    /* OCULTAR TOGGLE Y INPUTS EN IMPRESIÓN */
+    .toggle-container {
+        display: none !important;
+    }
+    
+    .lote-input {
+        border: none !important;
+        background: transparent !important;
+        text-transform: uppercase !important;
+        font-size: 9.5pt !important;
+    }
+    
+    .lote-suggestions {
+        display: none !important;
+    }
+
+    /* DESCRIPCIÓN EN UNA SOLA LÍNEA - IMPRESIÓN */
+    .section-table td:nth-child(2) {
+        white-space: nowrap !important;
+        overflow: hidden !important;
+        text-overflow: ellipsis !important;
+        max-width: 200px !important;
+        font-size: 9pt !important;
+    }
+    
+    .btn-toggle {
+        display: none !important;
+    }
+
+    /* ALTURA CONSISTENTE EN IMPRESIÓN */
+    .section-table tbody tr {
+        height: auto !important;
+    }
+
+    /* OBSERVACIÓN EN DESCRIPCIÓN EN IMPRESIÓN */
+    .observacion-descripcion {
+        font-size: 8pt !important;
+        color: #d32f2f !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+}
+
+/* Responsive */
+@media (max-width: 1200px) {
+    .section-table, #imgheader, #excel_data {
+        width: 100%;
+        max-width: 100%;
+    }
+    
+    td, th {
+        padding: 3px 3px !important;
+        font-size: 0.82em !important;
+    }
+    
+    .footer-table th,
+    .footer-table td {
+        padding: 6px 3px !important;
+    }
+}
+
+/* Mejorar visualización en pantalla */
+@media screen {
+    .section-table {
+        box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        margin: 10px auto;
+        padding: 10px;
+        background: white;
+    }
+    
+    #imgheader {
+        box-shadow: 0 1px 4px rgba(0,0,0,0.1);
+        border-radius: 4px;
+    }
+}
+
+/* NUEVO BOTÓN EN EL NAV */
+.printer img {
+    cursor: pointer;
+    transition: transform 0.2s;
+}
+
+.printer img:hover {
+    transform: scale(1.1);
+}
+
+/* ESTILOS ADICIONALES PARA TOOLTIPS Y LISTAS */
+.sku-tooltip {
+    background: white;
+    border: 2px solid #333;
+    border-radius: 8px;
+    padding: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+    max-width: 300px;
+    z-index: 10000;
+}
+
+.tooltip-header {
+    font-weight: bold;
+    font-size: 16px;
+    margin-bottom: 8px;
+    color: #2c3e50;
+    border-bottom: 1px solid #eee;
+    padding-bottom: 4px;
+}
+
+.tooltip-content {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.tooltip-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 2px 0;
+}
+
+.tooltip-row strong {
+    color: #2c3e50;
+    min-width: 100px;
+}
+
+.observaciones-display-list {
+    background: white;
+    border: 2px solid #333;
+    border-radius: 8px;
+    max-height: 400px;
+    overflow-y: auto;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+    width: 500px;
+    z-index: 1000;
+}
+
+.display-list-header {
+    background: #2c3e50;
+    color: white;
+    padding: 12px;
+    font-weight: bold;
+    font-size: 16px;
+    text-align: center;
+    border-radius: 6px 6px 0 0;
+    position: sticky;
+    top: 0;
+}
+
+.display-list-content {
+    max-height: 350px;
+    overflow-y: auto;
+}
+
+.display-list-item {
+    padding: 10px 12px;
+    border-bottom: 1px solid #eee;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.display-list-item:hover {
+    background-color: #f8f9fa;
+}
+
+.display-list-item:last-child {
+    border-bottom: none;
+}
+
+.obs-line {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+}
+
+.obs-id {
+    font-weight: bold;
+    color: #e74c3c;
+    min-width: 70px;
+    font-size: 13px;
+    background: #ffeaa7;
+    padding: 2px 6px;
+    border-radius: 4px;
+    text-align: center;
+    flex-shrink: 0;
+}
+
+.obs-desc {
+    color: #2c3e50;
+    flex: 1;
+    font-size: 13px;
+    line-height: 1.4;
+    text-align: left;
+}
+
+.calidad-observaciones {
+    font-size: 16px;
+    padding: 8px;
+}
+
+/* Estilo para hover en filas */
+.fila-ok:hover, .fila-no-ok:hover {
+    background-color: #f0f8ff !important;
+    cursor: pointer;
+}
