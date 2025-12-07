@@ -663,29 +663,40 @@ function generateQRData(labelData, index) {
     
     // Crear objeto con datos esenciales
     const qrData = {
-        sku: labelData.sku,                // SKU
+        sku: labelData.sku  || '',                // SKU
         //desc: labelData.descripcion.substring(0, 30),  // Descripción (cortada)
-        lpn: labelData.lpn,                // LPN
-        venc: fechaVencimientoFormateada,   // Vencimiento (DD/MM/AAAA)
+        lpn: labelData.lpn  || '',                // LPN
+        venc: fechaVencimientoFormateada  || '',   // Vencimiento (DD/MM/AAAA)
         lote: labelData.lote || '',        // Lote
-        rot: labelData.rotacion,           // Rotación
-        api: labelData.apilabilidad,       // Apilabilidad
-        sug: labelData.estiba,             // Estiba sugerida
-        bloq: labelData.fechaBloqueo || '', // Fecha bloqueo
-        rem: labelData.remito,            // Remito
+        //rot: labelData.rotacion,           // Rotación
+        //api: labelData.apilabilidad,       // Apilabilidad
+        //sug: labelData.estiba,             // Estiba sugerida
+        //bloq: labelData.fechaBloqueo || '', // Fecha bloqueo
+        rem: currentRemito || '' ,            // Remito
         frec: labelData.fechaRecepcion,   // Fecha recepción (DD/MM/AAAA)
         //hrec: labelData.horaRecepcion,    // Hora recepción (HH:MM)
         //cal: fullData ? fullData.calidad : 'OK', // Calidad (comentado para simplificar)
-        obs: fullData ? fullData.observacionesCalidad || '' : '' // Observación
+        //obs: fullData ? fullData.observacionesCalidad || '' : '' // Observación
     };
     
-    return JSON.stringify(qrData);
+    //return JSON.stringify(qrData);
+    const compactString = `${qrData.sku}|${qrData.lpn}|${qrData.venc}|${qrData.lote}|${qrData.rem} |${qrData.frec}`;
+    
+    return compactString;
 }
 
 // Función generateQRURL
 function generateQRURL(qrDataString) {
-    const encodedData = encodeURIComponent(qrDataString);
-    return `https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=${encodedData}&format=png&margin=2&ecc=Q`;
+    // Limpiar y comprimir string para QR de alta densidad
+    const ultraCompactData = qrDataString
+        .toUpperCase()                      // Convertir todo a mayúsculas
+        .replace(/\s+/g, '')                // Eliminar espacios
+        .replace(/[^A-Z0-9\|\/\-:]/g, '');  // Mantener solo caracteres válidos
+    
+    const encodedData = encodeURIComponent(ultraCompactData);
+    
+    // PARÁMETROS PARA LECTURA A 10 METROS:
+    return `https://api.qrserver.com/v1/create-qr-code/?size=300x300&data=${encodedData}&format=png&margin=0&ecc=H&qzone=1`;
 }
 
 // FUNCIÓN PARA FORMATEAR FECHA DD/MM/AAAA
@@ -716,12 +727,13 @@ function createAndPrintLabelZebraCorregida(labelData) {
     // Obtener el índice de los datos
     const index = currentTableData.findIndex(item => item.lpn === labelData.lpn && item.sku === labelData.sku);
     
-    // Generar datos del QR
+    // Generar datos del QR OPTIMIZADOS PARA DISTANCIA
     const qrDataString = generateQRData(labelData, index);
     
-    // Generar URL del QR
+    // Generar URL del QR CON PARÁMETROS PARA 10 METROS
     const qrURL = generateQRURL(qrDataString);
     
+    // El resto del HTML de la etiqueta PERMANECE EXACTAMENTE IGUAL
     const labelHTML = `
     <!DOCTYPE html>
     <html>
@@ -857,8 +869,8 @@ function createAndPrintLabelZebraCorregida(labelData) {
             }
             
             .qr-container {
-                width: 40mm;
-                height: 40mm;
+                width: 50mm;
+                height: 50mm;
                 display: flex;
                 flex-direction: column;
                 align-items: center;
@@ -867,10 +879,14 @@ function createAndPrintLabelZebraCorregida(labelData) {
             }
             
             .qr-code {
-                width: 40mm !important;
-                height: 40mm !important;
+                width: 50mm !important;
+                height: 50mm !important;
                 image-rendering: crisp-edges;
                 image-rendering: pixelated;
+                /* MEJORA PARA LECTURA A DISTANCIA */
+                filter: contrast(1.2) brightness(0.95);
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
             }
             
             .datos-container {
@@ -879,7 +895,8 @@ function createAndPrintLabelZebraCorregida(labelData) {
                 flex-direction: column;
                 justify-content: flex-start;
                 gap: 0.2mm;
-                margin-top: 2mm;
+                margin-top: 2mm;              
+                
             }
             
             .fila-doble {
@@ -899,7 +916,7 @@ function createAndPrintLabelZebraCorregida(labelData) {
             }
             
             .dato-adicional-label {
-                font-size: 9pt;
+                font-size: 8pt;
                 font-weight: bold;
                 color: #000000;
                 margin-bottom: 0.1mm;
@@ -907,7 +924,7 @@ function createAndPrintLabelZebraCorregida(labelData) {
             }
             
             .dato-adicional-value {
-                font-size: 11pt !important;
+                font-size: 10pt !important;
                 font-weight: 900;
                 color: #000000;
                 line-height: 1;
@@ -968,8 +985,8 @@ function createAndPrintLabelZebraCorregida(labelData) {
             <div class="columna-derecha">
                 <div class="qr-container">
                     <img class="qr-code" src="${qrURL}" alt="QR" 
-                         onload="console.log('QR cargado correctamente')"
-                         onerror="this.onerror=null; this.src='https://api.qrserver.com/v1/create-qr-code/?size=120x120&data=${encodeURIComponent(JSON.stringify({sku: labelData.sku, lpn: labelData.lpn, error: 'QR original falló'}))}'" />
+                         onload="console.log('QR HD cargado correctamente')"
+                         onerror="this.onerror=null; this.src='https://api.qrserver.com/v1/create-qr-code/?size=300x300&data=${encodeURIComponent(qrDataString)}&format=png&margin=0&ecc=H&qzone=1'" />
                 </div>
                 
                 <div class="datos-container">
@@ -1001,8 +1018,7 @@ function createAndPrintLabelZebraCorregida(labelData) {
                     
                     <div class="recepcion-container">
                         <div class="dato-adicional-label">RECEPCIÓN</div>
-                        <div class="recepcion-fecha">${labelData.fechaRecepcion}</div>
-                        <div class="recepcion-hora">${labelData.horaRecepcion}</div>
+                        <div class="recepcion-fecha">${labelData.fechaRecepcion} ${labelData.horaRecepcion}</div>                       
                     </div>
                 </div>
             </div>
@@ -1016,12 +1032,12 @@ function createAndPrintLabelZebraCorregida(labelData) {
                 
                 qrImg.onload = function() {
                     qrLoaded = true;
-                    console.log('QR cargado exitosamente');
+                    console.log('QR HD cargado exitosamente para lectura a 10m');
                     startPrint();
                 };
                 
                 qrImg.onerror = function() {
-                    console.log('QR falló, usando fallback...');
+                    console.log('QR HD falló, usando fallback...');
                     // Intentar con datos más simples si falla
                     const simpleData = JSON.stringify({
                         sku: "${labelData.sku}",
@@ -1030,7 +1046,7 @@ function createAndPrintLabelZebraCorregida(labelData) {
                         lote: "${labelData.lote || ''}",
                         remito: "${labelData.remito}"
                     });
-                    qrImg.src = "https://api.qrserver.com/v1/create-qr-code/?size=120x120&data=" + encodeURIComponent(simpleData);
+                    qrImg.src = "https://api.qrserver.com/v1/create-qr-code/?size=300x300&data=" + encodeURIComponent(simpleData) + "&format=png&margin=0&ecc=H&qzone=1";
                 };
                 
                 // Tiempo de espera máximo
@@ -1058,7 +1074,6 @@ function createAndPrintLabelZebraCorregida(labelData) {
     printWindow.document.write(labelHTML);
     printWindow.document.close();
 }
-
 // FUNCIÓN PARA IMPRIMIR TODAS LAS ETIQUETAS CORREGIDAS - SIN CONTADOR
 function createAndPrintAllLabelsZebraCorregida(allLabelsData) {
     const printWindow = window.open('', '_blank', 'width=650,height=800');
@@ -1192,8 +1207,8 @@ function createAndPrintAllLabelsZebraCorregida(allLabelsData) {
             }
             
             .qr-container {
-                width: 40mm;
-                height: 40mm;
+                width: 50mm;
+                height: 50mm;
                 display: flex;
                 flex-direction: column;
                 align-items: center;
@@ -1202,10 +1217,14 @@ function createAndPrintAllLabelsZebraCorregida(allLabelsData) {
             }
             
             .qr-code {
-                width: 40mm !important;
-                height: 40mm !important;
+                width: 50mm !important;
+                height: 50mm !important;
                 image-rendering: crisp-edges;
                 image-rendering: pixelated;
+                /* MEJORA PARA LECTURA A DISTANCIA */
+                filter: contrast(1.2) brightness(0.95);
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
             }
             
             .datos-container {
@@ -1213,7 +1232,7 @@ function createAndPrintAllLabelsZebraCorregida(allLabelsData) {
                 display: flex;
                 flex-direction: column;
                 justify-content: flex-start;
-                gap: 0.2mm;
+                gap: 0.2mm;                
                 margin-top: 2mm;
             }
             
@@ -1234,7 +1253,7 @@ function createAndPrintAllLabelsZebraCorregida(allLabelsData) {
             }
             
             .dato-adicional-label {
-                font-size: 9pt;
+                font-size: 6pt;
                 font-weight: bold;
                 color: #000000;
                 margin-bottom: 0.1mm;
@@ -1242,7 +1261,7 @@ function createAndPrintAllLabelsZebraCorregida(allLabelsData) {
             }
             
             .dato-adicional-value {
-                font-size: 11pt !important;
+                font-size: 10pt !important;
                 font-weight: 900;
                 color: #000000;
                 line-height: 1;
@@ -1273,7 +1292,7 @@ function createAndPrintAllLabelsZebraCorregida(allLabelsData) {
         // Obtener el índice real de los datos
         const dataIndex = currentTableData.findIndex(item => item.lpn === labelData.lpn && item.sku === labelData.sku);
         
-        // Generar datos del QR
+        // Generar datos del QR OPTIMIZADOS
         const qrDataString = generateQRData(labelData, dataIndex);
         const qrURL = generateQRURL(qrDataString);
         
@@ -1316,8 +1335,8 @@ function createAndPrintAllLabelsZebraCorregida(allLabelsData) {
             <div class="columna-derecha">
                 <div class="qr-container">
                     <img class="qr-code" src="${qrURL}" alt="QR"
-                         onload="console.log('QR ${index + 1} cargado')"
-                         onerror="this.onerror=null; this.src='https://api.qrserver.com/v1/create-qr-code/?size=120x120&data=${encodeURIComponent(JSON.stringify({sku: labelData.sku, lpn: labelData.lpn, vencimiento: fechaVencimientoFormateada}))}'" />
+                         onload="console.log('QR HD ${index + 1} cargado')"
+                         onerror="this.onerror=null; this.src='https://api.qrserver.com/v1/create-qr-code/?size=300x300&data=${encodeURIComponent(qrDataString)}&format=png&margin=0&ecc=H&qzone=1'" />
                 </div>
                 
                 <div class="datos-container">
@@ -1387,7 +1406,7 @@ function createAndPrintAllLabelsZebraCorregida(allLabelsData) {
                 });
                 
                 function checkAllLoaded() {
-                    console.log('Imágenes cargadas: ' + loaded + '/' + total);
+                    console.log('Imágenes QR HD cargadas: ' + loaded + '/' + total);
                     if (loaded === total) {
                         printAll();
                     }
@@ -1433,7 +1452,7 @@ function printLabel(index) {
     labelData.lote = loteParaEtiqueta || '';
     
     // Exportar JSON con los datos originales ANTES de imprimir
-    exportarJSONEtiquetasImpresion(labelData, index);
+    //exportarJSONEtiquetasImpresion(labelData, index);
     
     createAndPrintLabelZebraCorregida(labelData);
 }
@@ -1453,7 +1472,7 @@ function printAllLabels() {
         });
         
         // Exportar JSON con todos los datos de etiquetas
-        exportarJSONEtiquetasImpresionCompleto();
+        //portarJSONEtiquetasImpresionCompleto();
         
         createAndPrintAllLabelsZebraCorregida(currentTableData);
     }
